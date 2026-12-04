@@ -34,6 +34,9 @@ mod 自動 /clear，新對話收到「讀 <交接卡路徑> 續做」，接著�
 ## 需求
 
 - Claude Code **2.1.287 以上**（mod 功能從這版開始）
+- **1M context 的模型**：Claude Code 2.1.334 起，多數 1M 模型的自動壓縮預設約 400K（約 367K 就壓縮）。mod 的百分比是用模型完整的 context（1M）算的，預設門檻 60%＝600K，會先被自動壓縮、等不到交接。請擇一：
+  - `~/.claude/settings.json` 加 `"autoCompactWindow": 1000000`（實際生效的值用 `/autocompact` 確認）；或
+  - 把 INI 的 `threshold` 調到 36 以下。
 - 實測環境：**Windows 11 ＋ VS Code 的 Claude Code 擴充套件**
 - 終端機版、桌面 App、macOS／Linux 應該也能用，但**還沒實測**（見「測試狀態」）
 
@@ -248,7 +251,7 @@ mod 會把**所有**原因一次列給 Claude，例如：
 | 狀況 | 檢查 |
 |---|---|
 | 打 `/handoff` 說找不到指令 | Claude Code 版本 ≥ 2.1.287？`env` 寫在**家目錄**的 `settings.json`？路徑對嗎？有重新啟動嗎？ |
-| 到門檻沒有交接 | 這個對話是不是已經交接過或 cancel 過？INI 的 `threshold` 是多少？ |
+| 到門檻沒有交接 | 這個對話是不是已經交接過或 cancel 過？INI 的 `threshold` 是多少？用 1M 模型？先確認自動壓縮視窗（看「需求」）。 |
 | 一直卡在「交接檔沒過檢查」 | 看提醒裡列的原因；設了 `handoffDir` 的話，那個資料夾要存在 |
 | INI 改了沒效果 | 名稱要用英文；數字超出範圍會用預設值 |
 
