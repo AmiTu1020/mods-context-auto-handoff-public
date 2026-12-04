@@ -37,6 +37,8 @@ mod 自動 /clear，新對話收到「讀 <交接卡路徑> 續做」，接著�
 - **1M context 的模型**：Claude Code 2.1.334 起，多數 1M 模型的自動壓縮預設約 400K（約 367K 就壓縮）。mod 的百分比是用模型完整的 context（1M）算的，預設門檻 60%＝600K，會先被自動壓縮、等不到交接。請擇一：
   - `~/.claude/settings.json` 加 `"autoCompactWindow": 1000000`（實際生效的值用 `/autocompact` 確認）；或
   - 把 INI 的 `threshold` 調到 36 以下。
+
+  官方說明：[1M 模型約 400K 壓縮](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model)、[設定自動壓縮視窗](https://code.claude.com/docs/en/model-config#set-the-auto-compact-window)、[`autoCompactWindow`](https://code.claude.com/docs/en/settings-reference#autocompactwindow)、[changelog 2.1.334](https://code.claude.com/docs/en/changelog)。
 - 實測環境：**Windows 11 ＋ VS Code 的 Claude Code 擴充套件**
 - 終端機版、桌面 App、macOS／Linux 應該也能用，但**還沒實測**（見「測試狀態」）
 
